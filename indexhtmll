@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AL AI - Asisten Pribadi</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px 18px;
+      min-height: 100vh;
+      background: #07111f;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      color: #00d9ff;
+      font-size: 32px;
+      margin-top: 35px;
+    }
+
+    .subtitle {
+      color: #a5b8ca;
+    }
+
+    .circle {
+      width: 155px;
+      height: 155px;
+      border: 3px solid #00d9ff;
+      border-radius: 50%;
+      margin: 40px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 42px;
+      font-weight: bold;
+      color: #00d9ff;
+      box-shadow: 0 0 30px #00d9ff66;
+    }
+
+    .chat {
+      background: #12243a;
+      padding: 20px;
+      border-radius: 16px;
+    }
+
+    #jawaban {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 15px;
+      font-size: 15px;
+    }
+
+    button {
+      background: #00c9f0;
+      color: #07111f;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 22px;
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    footer {
+      margin-top: 35px;
+      color: #71869a;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>AL AI</h1>
+  <p class="subtitle">Personal AI Assistant</p>
+
+  <div class="circle">AL</div>
+
+  <div class="chat">
+    <h3 id="jawaban">
+      Halo! Saya AL, asisten pribadimu.
+      Senang bisa bertemu denganmu!
+    </h3>
+
+    <input
+      type="text"
+      id="pesan"
+      placeholder="Ketik pesan untuk AL..."
+    >
+
+    <button onclick="kirimPesan()">
+      Kirim Pesan
+    </button>
+  </div>
+
+  <footer>
+    AL AI • Your Personal Assistant
+  </footer>
+
+  <script>
+    function kirimPesan() {
+      let pesan = document.getElementById("pesan").value;
+
+      if (pesan.trim() === "") {
+        alert("Silakan ketik pesan dahulu!");
+        return;
+      }
+
+      document.getElementById("jawaban").innerText =
+        "Halo! Saya AL. Pesan kamu adalah: " + pesan;
+
+      document.getElementById("pesan").value = "";
+    }
+  </script>
+
+</body>
+</html>
